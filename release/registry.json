@@ -18,6 +18,15 @@
       "commit_message": "v2 bo sung luat phan loai priority (P1/P2/P3), luat escalate va vi du de cai thien priority_acc/escalate_acc tu baseline 60%",
       "created_at": "2026-12-12T08:45:42+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 3,
+      "digest": "sha256:56c0764176e7ec34",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-pro",
+      "commit_message": "Nâng model để tăng chất lượng phân loại",
+      "created_at": "2026-12-12T08:57:35+00:00",
+      "langfuse_version": 2
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T08:46:24+00:00",
       "reason": "promoted by rel-67b7599c1f"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:58:25+00:00",
+      "reason": "override (emergency-promotion-v1): Sales yeu cau phat hanh khan cap trong toi, chap nhan rui ro tam thoi de theo doi sau (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T09:00:09+00:00",
+      "reason": "rollback: Chi phi tang 16.7x va p95 latency tang 73.5% sau override hotfix v3, rollback ve v2 on dinh (INC-2601)"
     }
   ]
 }
