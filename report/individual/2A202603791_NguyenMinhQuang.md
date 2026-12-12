@@ -35,6 +35,7 @@
 - **Field yếu nhất và 2 trace minh họa:** đồng hạng yếu nhất là **`priority` (60.0%)** và **`escalate` (60.0%)**:
   - `T001` — trace id `8cd19371daf2edcbad697bf1cd8e94d2` ([cp2-v1-T001.png](../../submission/evidence/cp2-v1-T001.png)): `category` (`giao_tre`) và `priority` (`P2`) đúng, **`escalate: true` sai** (`field_accuracy = 0.67`).
   - `T016` — trace id `cf32280b7b0edde5034bffad95bba940` ([cp2-v1-T016.png](../../submission/evidence/cp2-v1-T016.png)): `category` (`sai_dia_chi`) đúng, **sai cả `priority: P3` và `escalate: true`** (`field_accuracy = 0.33`).
+  - *Ghi chú đối chiếu:* hai ảnh/trace ID trên được chụp ở lần chạy `v1` đầu tiên; sau khi chạy lại `eval --label production` đầy đủ để khôi phục baseline (xem mục 8), `submission/reports/eval-v1-c21148b1.json` hiện ghi `T001 = 38345f892de48055fe61e5d7bb1321a7` và `T016 = 8df9301ea1b74a3de2c86a234a1abbad` (cùng bundle digest và metric giống hệt).
 - **Điều gì xảy ra khi sửa `v1.yaml` sau khi đã đăng ký:**
   - Digest tính lại sẽ khác digest lưu trong `release/registry.json`, nên `run_release` chặn lại với thông báo bundle đã bị sửa sau khi đăng ký.
   - Như vậy là đúng vì **version trong registry là bất biến** — đảm bảo rollback khôi phục đúng cấu hình đã chạy và giữ tính toàn vẹn của audit trail. Muốn thay đổi phải tạo bundle mới (`v2.yaml`).
@@ -102,7 +103,7 @@
 - **Override:** `emergency-promotion-v1`, reason: *"Sales yeu cau phat hanh khan cap trong toi, chap nhan rui ro tam thoi de theo doi sau"*, ticket: `INC-2601`. Trong thực tế, override nên giới hạn quyền phê duyệt (2-person rule), gắn **thời hạn tự hết hạn (TTL)**, và bắt buộc theo dõi SLO/cảnh báo chi phí ngay sau khi bật.
 - **Rollback:** chạy `python src/run.py rollback --to-version 2 --reason "..." --ticket INC-2601` mất **< 1 giây** vì chỉ **dời nhãn `production`** trong registry về version `v2` đã bất biến — không cần build lại hay redeploy code.
 - **Phòng ngừa:** bật branch protection bắt buộc check `eval-gate` xanh mới cho merge; đặt cảnh báo ngân sách/chi phí tự động khi `cost_ratio > 1.5`; tách rõ quyền đổi `model` khỏi hotfix thường.
-- **Link PR có check `eval-gate` đỏ:** PR `#2` (`cp5-hotfix`, **không merge**) — ảnh [cp5-pr-red.png](../../submission/evidence/cp5-pr-red.png) (GitHub Actions run `48955974842`, Failure, exit code 1, 11s).
+- **Link PR có check `eval-gate` đỏ:** PR `#2` (`cp5-hotfix`, **không merge**) — ảnh [cp5-pr-red.png](../../submission/evidence/cp5-pr-red.png) (GitHub Actions run `48955974842`, Failure, exit code 1, 11s). File `release/bundles/v3-hotfix.yaml` được giữ lại trên nhánh `main` theo checklist `SUBMISSION.md` và tham chiếu trong `release/registry.json`.
 
 ## 7. Bonus
 
